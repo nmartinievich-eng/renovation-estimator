@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A simple offline renovation estimate calculator for materials, labour, overheads and tax.">
+<title>ROSA Smart Renovation Calculator</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#172b4d;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{padding:18px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border-bottom:1px solid #e1e7ef}.brand{font-weight:800;letter-spacing:.04em}select{padding:9px;border:1px solid #cbd5e1;border-radius:8px;background:#fff}.wrap{max-width:1080px;margin:auto;padding:54px 22px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}.eyebrow{color:#1769aa;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}h1{font-size:clamp(36px,6vw,58px);line-height:1.05;margin:14px 0}p{line-height:1.65;color:#526174}.lead{font-size:19px}.panel{background:#fff;border:1px solid #e0e7ef;border-radius:18px;padding:26px;box-shadow:0 12px 35px #172b4d0d}.price{font-size:42px;font-weight:800;margin:8px 0}.button{display:inline-block;text-decoration:none;background:#1769aa;color:#fff;padding:14px 22px;border-radius:10px;font-weight:700;border:0;cursor:pointer}.button.secondary{background:#e8eef5;color:#172b4d;margin-left:8px}.fine{font-size:12px;color:#68778a}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}.features .panel{box-shadow:none}.features h3{margin-top:0}.section{margin-top:56px}.section h2{font-size:28px}.notice{background:#fff8e8;border:1px solid #f1dfb6;padding:14px 16px;border-radius:10px;color:#70551b}.footer{border-top:1px solid #e0e7ef;padding:25px;text-align:center;color:#68778a;font-size:13px}@media(max-width:760px){.hero{grid-template-columns:1fr}.features{grid-template-columns:1fr}.wrap{padding-top:35px}.button.secondary{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="brand">ROSA · DIGITAL TOOLS</div><label><span class="fine" id="languageLabel">Language </span><select id="language"><option value="en">English</option><option value="it">Italiano</option><option value="uk">Українська</option></select></label></header>
+<main class="wrap">
+<section class="hero">
+<div>
+<div class="eyebrow" data-i18n="eyebrow">Practical tool for renovation work</div>
+<h1 data-i18n="title">Build clearer renovation estimates.</h1>
+<p class="lead" data-i18n="lead">Calculate area, materials, labour, additional costs, contingency, margin and tax in one simple offline tool.</p>
+<p data-i18n="desc">Designed for independent builders, renovators and homeowners who want a structured starting point for project estimates.</p>
+<a class="button secondary" href="./index.html" data-i18n="demo">Open free demo</a>
+</div>
+<aside class="panel">
+<div class="eyebrow" data-i18n="digital">Digital product · Offline HTML</div>
+<div class="price">€7.90</div>
+<p data-i18n="priceNote">Suggested introductory price. Final price and taxes must be confirmed before launch.</p>
+<button class="button" id="buy" data-i18n="buy">Buy calculator</button>
+<p class="fine" data-i18n="checkoutNote">Secure checkout and automatic file delivery will be provided by the payment platform.</p>
+</aside>
+</section>
+<section class="features">
+<article class="panel"><h3 data-i18n="f1t">Project costs</h3><p data-i18n="f1">Estimate floor area, material quantities, labour and transport costs.</p></article>
+<article class="panel"><h3 data-i18n="f2t">Pricing structure</h3><p data-i18n="f2">Include contingency, target gross margin and a tax rate you enter.</p></article>
+<article class="panel"><h3 data-i18n="f3t">Simple workflow</h3><p data-i18n="f3">Use it in a modern browser, offline, then print or save your estimate as PDF.</p></article>
+</section>
+<section class="section">
+<h2 data-i18n="howTitle">How it works</h2>
+<p data-i18n="how">Open the HTML file in your browser, enter project details and rates, calculate the estimate, then print or save it as a PDF. No account is required to use the offline calculator.</p>
+<div class="notice" data-i18n="disclaimer">Estimates are for planning purposes only. The tool does not verify market prices, building regulations or legal tax obligations. Always check figures and local requirements independently.</div>
+</section>
+</main>
+<footer class="footer">ROSA Smart Renovation Calculator · <span data-i18n="rights">Digital product information</span></footer>
+<script>
+/*
+  SALES SETUP:
+  1. Create a digital product with a payment provider that supports your country.
+  2. Upload the downloadable calculator file to that provider for post-payment delivery.
+  3. Paste the provider's hosted checkout URL below.
+  Never collect or process card details on this static GitHub Pages site.
+*/
+const CHECKOUT_URL = "";
+const copy = {
+en:{eyebrow:"Practical tool for renovation work",title:"Build clearer renovation estimates.",lead:"Calculate area, materials, labour, additional costs, contingency, margin and tax in one simple offline tool.",desc:"Designed for independent builders, renovators and homeowners who want a structured starting point for project estimates.",digital:"Digital product · Offline HTML",priceNote:"Suggested introductory price. Final price and taxes must be confirmed before launch.",buy:"Buy calculator",checkoutNote:"Secure checkout and automatic file delivery will be provided by the payment platform.",demo:"Open free demo",f1t:"Project costs",f1:"Estimate floor area, material quantities, labour and transport costs.",f2t:"Pricing structure",f2:"Include contingency, target gross margin and a tax rate you enter.",f3t:"Simple workflow",f3:"Use it in a modern browser, offline, then print or save your estimate as PDF.",howTitle:"How it works",how:"Open the HTML file in your browser, enter project details and rates, calculate the estimate, then print or save it as a PDF. No account is required to use the offline calculator.",disclaimer:"Estimates are for planning purposes only. The tool does not verify market prices, building regulations or legal tax obligations. Always check figures and local requirements independently.",rights:"Digital product information",notReady:"Checkout is not connected yet. The sales page is a draft."},
+it:{eyebrow:"Strumento pratico per lavori di ristrutturazione",title:"Crea preventivi di ristrutturazione più chiari.",lead:"Calcola superfici, materiali, manodopera, costi aggiuntivi, imprevisti, margine e imposte con un semplice strumento offline.",desc:"Pensato per artigiani, imprese indipendenti e proprietari che desiderano una base ordinata per i preventivi.",digital:"Prodotto digitale · HTML offline",priceNote:"Prezzo introduttivo suggerito. Prezzo finale e imposte devono essere confermati prima del lancio.",buy:"Acquista il calcolatore",checkoutNote:"Il pagamento sicuro e la consegna automatica del file saranno gestiti dalla piattaforma di pagamento.",demo:"Apri la demo gratuita",f1t:"Costi del progetto",f1:"Stima superfici, quantità di materiali, manodopera e trasporto.",f2t:"Struttura dei prezzi",f2:"Includi imprevisti, margine lordo desiderato e aliquota fiscale inserita da te.",f3t:"Flusso semplice",f3:"Usalo offline nel browser e stampa o salva il preventivo in PDF.",howTitle:"Come funziona",how:"Apri il file HTML nel browser, inserisci i dati e le tariffe, calcola il preventivo e stampalo o salvalo in PDF. Non serve un account.",disclaimer:"Le stime sono solo indicative. Lo strumento non verifica prezzi di mercato, norme edilizie o obblighi fiscali. Controlla sempre i dati e i requisiti locali.",rights:"Informazioni sul prodotto digitale",notReady:"Il pagamento non è ancora collegato. Questa pagina è una bozza."},
+uk:{eyebrow:"Практичний інструмент для ремонтних робіт",title:"Створюйте зрозуміліші кошториси ремонту.",lead:"Розраховуйте площу, матеріали, роботу, додаткові витрати, резерв, маржу та податок в одному простому офлайн-інструменті.",desc:"Для майстрів, незалежних ремонтників і власників житла, яким потрібна структурована основа кошторису.",digital:"Цифровий продукт · Офлайн HTML",priceNote:"Запропонована стартова ціна. Остаточну ціну та податки потрібно підтвердити перед запуском.",buy:"Купити калькулятор",checkoutNote:"Безпечну оплату й автоматичну доставку файлу забезпечить платіжна платформа.",demo:"Відкрити безкоштовну демоверсію",f1t:"Витрати проєкту",f1:"Оцінюйте площу, кількість матеріалів, роботу й транспортні витрати.",f2t:"Структура ціни",f2:"Додавайте резерв, цільову валову маржу та введену вами ставку податку.",f3t:"Простий процес",f3:"Працюйте офлайн у браузері, друкуйте або зберігайте кошторис у PDF.",howTitle:"Як це працює",how:"Відкрийте HTML-файл у браузері, введіть дані та тарифи, розрахуйте кошторис і надрукуйте або збережіть його в PDF. Обліковий запис не потрібен.",disclaimer:"Розрахунки призначені лише для планування. Інструмент не перевіряє ринкові ціни, будівельні норми чи податкові зобов'язання. Самостійно перевіряйте цифри та місцеві вимоги.",rights:"Інформація про цифровий продукт",notReady:"Оплату ще не підключено. Це чернетка сторінки продажу."}
+};
+function setLanguage(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[lang][key])el.textContent=copy[lang][key]});}
+document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));
+document.getElementById("buy").addEventListener("click",()=>{if(CHECKOUT_URL){location.href=CHECKOUT_URL;}else{alert(copy[document.getElementById("language").value].notReady);}});
+setLanguage("en");
+</script>
+</body>
+</html>
