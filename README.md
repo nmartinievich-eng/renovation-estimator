@@ -20,6 +20,9 @@ Professional renovation estimate builder. Offline HTML application.
 - USD
 - GBP
 
+The selected currency is the input and display currency for all entered amounts.
+The app does not fetch exchange rates or convert amounts between currencies.
+
 ## How to use
 1. Download `index.html`.
 2. Open it in a modern web browser.
