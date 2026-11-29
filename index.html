@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROSA Smart Renovation Calculator V0.2</title>
+<style>
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #202b38;
+    background: #f2f5f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; }
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+header {
+    background: #172b4d;
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+header h1 { margin: 0 0 8px; font-size: 26px; }
+header p { margin: 0; color: #d5dfed; }
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+.toolbar label { min-width: 150px; }
+.panel {
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 18px;
+}
+h2 { font-size: 19px; margin: 0 0 16px; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #bac6d4;
+    border-radius: 7px;
+    background: white;
+    color: #172b4d;
+    font-size: 15px;
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 19px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+}
+.primary { background: #1769aa; color: white; }
+.secondary { background: #e5ebf2; color: #172b4d; }
+button:hover { filter: brightness(.95); }
+.summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+.metric {
+    padding: 15px;
+    background: #f1f5f9;
+    border-radius: 9px;
+}
+.metric span {
+    display: block;
+    font-size: 13px;
+    color: #526174;
+    margin-bottom: 7px;
+}
+.metric strong { font-size: 21px; overflow-wrap: anywhere; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+th, td {
+    border-bottom: 1px solid #e1e6ed;
+    padding: 11px 8px;
+    text-align: left;
+}
+th { background: #f1f5f9; }
+td:last-child, th:last-child { text-align: right; }
+.total-row { font-weight: 700; }
+.note {
+    color: #5b6777;
+    font-size: 13px;
+    line-height: 1.5;
+}
+#error {
+    display: none;
+    color: #a32121;
+    background: #fff0f0;
+    border: 1px solid #e8b6b6;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+}
+footer { color: #697586; font-size: 12px; padding: 12px 0; }
+@media print {
+    body { background: white; padding: 0; }
+    header { background: white; color: black; border: 1px solid #bbb; }
+    header p { color: #333; }
+    .toolbar, .actions, .input-panel, footer { display: none !important; }
+    .panel { break-inside: avoid; border: 1px solid #bbb; }
+    .container { max-width: none; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>ROSA Smart Renovation Calculator</h1>
+    <p>Professional estimate builder · Version 0.2 · Offline candidate</p>
+</header>
+
+<div class="toolbar">
+    <label>
+        <span data-i18n="language">Language</span>
+        <select id="language">
+            <option value="en">English</option>
+            <option value="it">Italiano</option>
+            <option value="uk">Українська</option>
+        </select>
+    </label>
+    <label>
+        <span data-i18n="currency">Currency</span>
+        <select id="currency">
+            <option value="EUR">EUR (€)</option>
+            <option value="USD">USD ($)</option>
+            <option value="GBP">GBP (£)</option>
+        </select>
+    </label>
+</div>
+
+<section class="panel input-panel">
+    <h2 data-i18n="project">Project details</h2>
+    <div class="grid">
+        <label>
+            <span data-i18n="projectName">Project name</span>
+            <input id="projectName" type="text" maxlength="100" placeholder="Example: Kitchen renovation">
+        </label>
+        <label>
+            <span data-i18n="client">Client name (optional)</span>
+            <input id="client" type="text" maxlength="100">
+        </label>
+    </div>
+</section>
+
+<section class="panel input-panel">
+    <h2 data-i18n="measurements">Measurements and materials</h2>
+    <div class="grid">
+        <label><span data-i18n="width">Width (m)</span><input id="width" type="number" min="0.01" step="0.01" value="4"></label>
+        <label><span data-i18n="length">Length (m)</span><input id="length" type="number" min="0.01" step="0.01" value="5"></label>
+        <label><span data-i18n="waste">Material allowance (%)</span><input id="waste" type="number" min="0" max="100" step="0.1" value="10"></label>
+        <label><span data-i18n="materialRate">Material cost per m²</span><input id="materialRate" type="number" min="0" step="0.01" value="18"></label>
+    </div>
+</section>
+
+<section class="panel input-panel">
+    <h2 data-i18n="labor">Labor and additional costs</h2>
+    <div class="grid">
+        <label><span data-i18n="hours">Labor hours per m²</span><input id="hours" type="number" min="0" step="0.01" value="0.8"></label>
+        <label><span data-i18n="hourlyRate">Hourly labor rate</span><input id="hourlyRate" type="number" min="0" step="0.01" value="25"></label>
+        <label><span data-i18n="other">Other direct costs</span><input id="other" type="number" min="0" step="0.01" value="100"></label>
+        <label><span data-i18n="transport">Transport costs</span><input id="transport" type="number" min="0" step="0.01" value="40"></label>
+        <label><span data-i18n="contingency">Contingency (%)</span><input id="contingency" type="number" min="0" max="100" step="0.1" value="5"></label>
+    </div>
+</section>
+
+<section class="panel input-panel">
+    <h2 data-i18n="pricing">Pricing and tax</h2>
+    <div class="grid">
+        <label><span data-i18n="margin">Target gross margin (%)</span><input id="margin" type="number" min="0" max="99.9" step="0.1" value="20"></label>
+        <label><span data-i18n="vat">VAT / tax rate (%)</span><input id="vat" type="number" min="0" max="100" step="0.1" value="22"></label>
+    </div>
+    <p class="note" data-i18n="taxNote">Enter the applicable tax rate yourself. The calculator does not determine your legal tax obligations.</p>
+</section>
+
+<div id="error" role="alert"></div>
+
+<div class="actions">
+    <button class="primary" id="calculate" data-i18n="calculate">Calculate estimate</button>
+    <button class="secondary" id="print" data-i18n="print">Print / Save PDF</button>
+    <button class="secondary" id="reset" data-i18n="reset">Reset</button>
+</div>
+
+<section class="panel">
+    <h2 data-i18n="results">Calculation summary</h2>
+    <div class="summary">
+        <div class="metric"><span data-i18n="area">Floor area</span><strong id="areaOut">20.00 m²</strong></div>
+        <div class="metric"><span data-i18n="quantity">Material quantity incl. allowance</span><strong id="quantityOut">22.00 m²</strong></div>
+        <div class="metric"><span data-i18n="laborHours">Estimated labor hours</span><strong id="laborOut">16.00</strong></div>
+        <div class="metric"><span data-i18n="totalWithTax">Final price incl. tax</span><strong id="finalOut">€1,366.40</strong></div>
+    </div>
+</section>
+
+<section class="panel" id="quote">
+    <h2 data-i18n="quoteTitle">Detailed renovation estimate</h2>
+    <p><strong data-i18n="projectLabel">Project:</strong> <span id="projectOut">—</span></p>
+    <p><strong data-i18n="clientLabel">Client:</strong> <span id="clientOut">—</span></p>
+    <p class="note"><span data-i18n="prepared">Prepared:</span> <span id="dateOut"></span></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th data-i18n="description">Description</th>
+                <th data-i18n="amount">Amount</th>
+            </tr>
+        </thead>
+        <tbody id="breakdown"></tbody>
+        <tfoot>
+            <tr class="total-row"><td data-i18n="finalPrice">FINAL PRICE INCLUDING TAX</td><td id="tableFinal">—</td></tr>
+        </tfoot>
+    </table>
+    <p class="note" data-i18n="disclaimer">
+        Preliminary estimate only. Verify measurements, supplier prices, applicable taxes, permits, insurance and local requirements before accepting a project.
+    </p>
+</section>
+
+<footer>
+    ROSA V0.2 · Offline candidate · No data transmission · No payment or publication functions
+</footer>
+</div>
+
+<script>
+"use strict";
+
+const translations = {
+    en: {
+        language:"Language", currency:"Currency", project:"Project details",
+        projectName:"Project name", client:"Client name (optional)",
+        measurements:"Measurements and materials", width:"Width (m)",
+        length:"Length (m)", waste:"Material allowance (%)",
+        materialRate:"Material cost per m²", labor:"Labor and additional costs",
+        hours:"Labor hours per m²", hourlyRate:"Hourly labor rate",
+        other:"Other direct costs", transport:"Transport costs",
+        contingency:"Contingency (%)", pricing:"Pricing and tax",
+        margin:"Target gross margin (%)", vat:"VAT / tax rate (%)",
+        taxNote:"Enter the applicable tax rate yourself. The calculator does not determine your legal tax obligations.",
+        calculate:"Calculate estimate", print:"Print / Save PDF", reset:"Reset",
+        results:"Calculation summary", area:"Floor area",
+        quantity:"Material quantity incl. allowance", laborHours:"Estimated labor hours",
+        totalWithTax:"Final price incl. tax", quoteTitle:"Detailed renovation estimate",
+        projectLabel:"Project:", clientLabel:"Client:", prepared:"Prepared:",
+        description:"Description", amount:"Amount", finalPrice:"FINAL PRICE INCLUDING TAX",
+        disclaimer:"Preliminary estimate only. Verify measurements, supplier prices, applicable taxes, permits, insurance and local requirements before accepting a project.",
+        material:"Materials", laborCost:"Labor", otherCost:"Other direct costs",
+        transportCost:"Transport", contingencyCost:"Contingency",
+        directTotal:"Direct costs", subtotal:"Cost including contingency",
+        netPrice:"Selling price before tax", profit:"Estimated gross profit",
+        taxAmount:"VAT / tax", invalid:"Please enter valid non-negative numbers. Width and length must be greater than zero. Margin must be below 100%.",
+        missing:"—"
+    },
+    it: {
+        language:"Lingua", currency:"Valuta", project:"Dettagli del progetto",
+        projectName:"Nome del progetto", client:"Nome cliente (facoltativo)",
+        measurements:"Misure e materiali", width:"Larghezza (m)",
+        length:"Lunghezza (m)", waste:"Maggiorazione materiale (%)",
+        materialRate:"Costo materiale per m²", labor:"Manodopera e costi aggiuntivi",
+        hours:"Ore di lavoro per m²", hourlyRate:"Tariffa oraria",
+        other:"Altri costi diretti", transport:"Costi di trasporto",
+        contingency:"Imprevisti (%)", pricing:"Prezzi e imposte",
+        margin:"Margine lordo obiettivo (%)", vat:"IVA / imposta (%)",
+        taxNote:"Inserisci tu l'aliquota applicabile. Il calcolatore non determina i tuoi obblighi fiscali.",
+        calculate:"Calcola preventivo", print:"Stampa / Salva PDF", reset:"Azzera",
+        results:"Riepilogo del calcolo", area:"Superficie",
+        quantity:"Materiale con maggiorazione", laborHours:"Ore di lavoro stimate",
+        totalWithTax:"Prezzo finale con imposta", quoteTitle:"Preventivo dettagliato",
+        projectLabel:"Progetto:", clientLabel:"Cliente:", prepared:"Data:",
+        description:"Descrizione", amount:"Importo", finalPrice:"PREZZO FINALE CON IMPOSTA",
+        disclaimer:"Preventivo preliminare. Verificare misure, prezzi dei fornitori, imposte, permessi, assicurazione e requisiti locali prima di accettare un progetto.",
+        material:"Materiali", laborCost:"Manodopera", otherCost:"Altri costi diretti",
+        transportCost:"Trasporto", contingencyCost:"Imprevisti",
+        directTotal:"Costi diretti", subtotal:"Costi inclusi imprevisti",
+        netPrice:"Prezzo di vendita senza imposta", profit:"Utile lordo stimato",
+        taxAmount:"IVA / imposta", invalid:"Inserire numeri validi non negativi. Larghezza e lunghezza devono essere maggiori di zero. Il margine deve essere inferiore al 100%.",
+        missing:"—"
+    },
+    uk: {
+        language:"Мова", currency:"Валюта", project:"Дані проєкту",
+        projectName:"Назва проєкту", client:"Ім'я клієнта (необов'язково)",
+        measurements:"Розміри та матеріали", width:"Ширина (м)",
+        length:"Довжина (м)", waste:"Запас матеріалу (%)",
+        materialRate:"Вартість матеріалу за м²", labor:"Робота та додаткові витрати",
+        hours:"Годин роботи на м²", hourlyRate:"Погодинна ставка",
+        other:"Інші прямі витрати", transport:"Транспортні витрати",
+        contingency:"Резерв на непередбачене (%)", pricing:"Ціна та податки",
+        margin:"Цільова валова маржа (%)", vat:"ПДВ / податок (%)",
+        taxNote:"Вкажи відповідну ставку самостійно. Калькулятор не визначає твої юридичні податкові зобов'язання.",
+        calculate:"Розрахувати кошторис", print:"Друк / Зберегти PDF", reset:"Скинути",
+        results:"Підсумок розрахунку", area:"Площа підлоги",
+        quantity:"Матеріал із запасом", laborHours:"Розрахункові години роботи",
+        totalWithTax:"Кінцева ціна з податком", quoteTitle:"Деталізований кошторис",
+        projectLabel:"Проєкт:", clientLabel:"Клієнт:", prepared:"Дата:",
+        description:"Опис", amount:"Сума", finalPrice:"КІНЦЕВА ЦІНА З ПОДАТКОМ",
+        disclaimer:"Попередній кошторис. Перед прийняттям проєкту перевір розміри, ціни постачальників, податки, дозволи, страхування та місцеві вимоги.",
+        material:"Матеріали", laborCost:"Робота", otherCost:"Інші прямі витрати",
+        transportCost:"Транспорт", contingencyCost:"Резерв",
+        directTotal:"Прямі витрати", subtotal:"Витрати з резервом",
+        netPrice:"Ціна продажу без податку", profit:"Розрахунковий валовий прибуток",
+        taxAmount:"ПДВ / податок", invalid:"Введи коректні невід'ємні числа. Ширина та довжина мають бути більшими за нуль. Маржа має бути меншою за 100%.",
+        missing:"—"
+    }
+};
+
+const defaults = {
+    width:4, length:5, waste:10, materialRate:18,
+    hours:0.8, hourlyRate:25, other:100, transport:40,
+    contingency:5, margin:20, vat:22
+};
+
+const ids = Object.keys(defaults);
+const $ = id => document.getElementById(id);
+let lastResult = null;
+
+function language() {
+    return translations[$("language").value] || translations.en;
+}
+
+function money(value) {
+    return new Intl.NumberFormat(
+        $("language").value === "it" ? "it-IT" :
+        $("language").value === "uk" ? "uk-UA" : "en-GB",
+        { style:"currency", currency:$("currency").value }
+    ).format(value);
+}
+
+function number(value, digits=2) {
+    return Number(value).toLocaleString(
+        $("language").value === "it" ? "it-IT" :
+        $("language").value === "uk" ? "uk-UA" : "en-GB",
+        { minimumFractionDigits:digits, maximumFractionDigits:digits }
+    );
+}
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, ch => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    }[ch]));
+}
+
+function setLanguage() {
+    const t = language();
+    document.querySelectorAll("[data-i18n]").forEach(node => {
+        const key = node.getAttribute("data-i18n");
+        if (t[key]) node.textContent = t[key];
+    });
+    document.documentElement.lang = $("language").value;
+    if (lastResult) calculate();
+}
+
+function calculate() {
+    lastResult = null;
+    const v = {};
+    for (const id of ids) {
+    const raw = $(id).value.trim();
+
+    if (raw === "") {
+        return showError();
+    }
+
+    v[id] = Number(raw);
+
+    if (!Number.isFinite(v[id]) || v[id] < 0) {
+        return showError();
+    }
+}
+
+    if (v.width <= 0 || v.length <= 0 ||
+        v.margin >= 100 || v.waste > 100 ||
+        v.contingency > 100 || v.vat > 100) {
+        return showError();
+    }
+
+    $("error").style.display = "none";
+
+    const area = v.width * v.length;
+    const quantity = area * (1 + v.waste / 100);
+    const laborHours = area * v.hours;
+    const materialCost = quantity * v.materialRate;
+    const laborCost = laborHours * v.hourlyRate;
+    const directCosts = materialCost + laborCost + v.other + v.transport;
+    const contingencyCost = directCosts * v.contingency / 100;
+    const costWithContingency = directCosts + contingencyCost;
+
+    const netPrice = costWithContingency / (1 - v.margin / 100);
+    const profit = netPrice - costWithContingency;
+    const taxAmount = netPrice * v.vat / 100;
+    const finalPrice = netPrice + taxAmount;
+const computedValues = [
+    area, quantity, laborHours, materialCost, laborCost,
+    directCosts, contingencyCost, costWithContingency,
+    netPrice, profit, taxAmount, finalPrice
+];
+
+if (computedValues.some(value => !Number.isFinite(value))) {
+    return showError();
+}
+
+    const r = {
+        area, quantity, laborHours, materialCost, laborCost,
+        other:v.other, transport:v.transport, directCosts,
+        contingencyCost, costWithContingency,
+        netPrice, profit, taxAmount, finalPrice
+    };
+
+    lastResult = r;
+
+    $("areaOut").textContent = number(area) + " m²";
+    $("quantityOut").textContent = number(quantity) + " m²";
+    $("laborOut").textContent = number(laborHours);
+    $("finalOut").textContent = money(finalPrice);
+
+    $("projectOut").textContent = $("projectName").value.trim() || language().missing;
+    $("clientOut").textContent = $("client").value.trim() || language().missing;
+    $("dateOut").textContent = new Date().toLocaleDateString();
+
+    const t = language();
+    const rows = [
+        [t.material, r.materialCost],
+        [t.laborCost, r.laborCost],
+        [t.otherCost, r.other],
+        [t.transportCost, r.transport],
+        [t.directTotal, r.directCosts],
+        [t.contingencyCost, r.contingencyCost],
+        [t.subtotal, r.costWithContingency],
+        [t.netPrice, r.netPrice],
+        [t.profit, r.profit],
+        [t.taxAmount, r.taxAmount]
+    ];
+
+    $("breakdown").innerHTML = rows.map(([label, amount]) =>
+        `<tr><td>${escapeHtml(label)}</td><td>${money(amount)}</td></tr>`
+    ).join("");
+
+    $("tableFinal").textContent = money(finalPrice);
+    return true;
+}
+
+function showError() {
+    $("error").textContent = language().invalid;
+    $("error").style.display = "block";
+    return false;
+}
+
+function resetForm() {
+    for (const id of ids) $(id).value = defaults[id];
+    $("projectName").value = "";
+    $("client").value = "";
+    $("error").style.display = "none";
+    calculate();
+}
+
+$("calculate").addEventListener("click", calculate);
+$("print").addEventListener("click", () => {
+    if (!calculate()) return;
+    window.print();
+});
+$("reset").addEventListener("click", resetForm);
+$("language").addEventListener("change", setLanguage);
+$("currency").addEventListener("change", calculate);
+
+for (const id of ids) {
+    $(id).addEventListener("input", calculate);
+}
+$("projectName").addEventListener("input", calculate);
+$("client").addEventListener("input", calculate);
+
+setLanguage();
+calculate();
+</script>
+</body>
+</html>
