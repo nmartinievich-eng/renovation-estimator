@@ -159,6 +159,7 @@ footer { color: #697586; font-size: 12px; padding: 12px 0; }
         </select>
     </label>
 </div>
+<p class="note" data-i18n="currencyNote">All entered amounts are assumed to use the selected currency. No exchange-rate conversion is performed.</p>
 
 <section class="panel input-panel">
     <h2 data-i18n="project">Project details</h2>
@@ -255,7 +256,7 @@ footer { color: #697586; font-size: 12px; padding: 12px 0; }
 
 const translations = {
     en: {
-        language:"Language", currency:"Currency", project:"Project details",
+        language:"Language", currency:"Input / display currency", currencyNote:"All entered amounts are assumed to use the selected currency. No exchange-rate conversion is performed.", project:"Project details",
         projectName:"Project name", client:"Client name (optional)",
         measurements:"Measurements and materials", width:"Width (m)",
         length:"Length (m)", waste:"Material allowance (%)",
@@ -280,7 +281,7 @@ const translations = {
         missing:"—"
     },
     it: {
-        language:"Lingua", currency:"Valuta", project:"Dettagli del progetto",
+        language:"Lingua", currency:"Valuta di inserimento / visualizzazione", currencyNote:"Tutti gli importi inseriti sono considerati nella valuta selezionata. Non viene effettuata alcuna conversione del tasso di cambio.", project:"Dettagli del progetto",
         projectName:"Nome del progetto", client:"Nome cliente (facoltativo)",
         measurements:"Misure e materiali", width:"Larghezza (m)",
         length:"Lunghezza (m)", waste:"Maggiorazione materiale (%)",
@@ -305,7 +306,7 @@ const translations = {
         missing:"—"
     },
     uk: {
-        language:"Мова", currency:"Валюта", project:"Дані проєкту",
+        language:"Мова", currency:"Валюта введення / відображення", currencyNote:"Усі введені суми вважаються сумами у вибраній валюті. Конвертація валютного курсу не виконується.", project:"Дані проєкту",
         projectName:"Назва проєкту", client:"Ім'я клієнта (необов'язково)",
         measurements:"Розміри та матеріали", width:"Ширина (м)",
         length:"Довжина (м)", waste:"Запас матеріалу (%)",
