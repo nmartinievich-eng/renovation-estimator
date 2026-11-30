@@ -62,11 +62,11 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="eyebrow">ROSA · Practical renovation planning</div>
-    <h1>Estimate renovation costs across multiple rooms — with one clear project overview</h1>
-    <p>ROSA Renovation Estimator Pro helps you organize a renovation estimate room by room. Bring material quantities, labour, additional costs, transport, contingency, target gross margin and manually entered tax together in one clear overview.</p>
-    <a class="cta" href="https://payhip.com/b/YfC6p">Get ROSA Estimator Pro · $19.90 USD</a>
-    <a class="cta alt" href="https://nmartinievich-eng.github.io/renovation-estimator/">Try the online calculator</a>
+    <div class="eyebrow" data-i18n="eyebrow">ROSA · Practical renovation planning</div>
+    <h1 data-i18n="heroTitle">Estimate renovation costs across multiple rooms — with one clear project overview</h1>
+    <p data-i18n="heroDescription">ROSA Renovation Estimator Pro helps you organize a renovation estimate room by room. Bring material quantities, labour, additional costs, transport, contingency, target gross margin and manually entered tax together in one clear overview.</p>
+    <a class="cta" href="https://payhip.com/b/YfC6p" data-i18n="buyButton">Get ROSA Estimator Pro · $19.90 USD</a>
+    <a class="cta alt" href="https://nmartinievich-eng.github.io/renovation-estimator/" data-i18n="demoButton">Try the online calculator</a>
   </div>
 </header>
 <main class="wrap">
@@ -198,20 +198,60 @@
   </section>
 
   <section>
-    <h2>Ready to plan your renovation estimate?</h2>
-    <p>Review the product details and available checkout options on Payhip.</p>
-    <a class="button" href="https://payhip.com/b/YfC6p">ROSA Renovation Estimator Pro · $19.90 USD</a>
+    <h2 data-i18n="bottomTitle">Ready to plan your renovation estimate?</h2>
+    <p data-i18n="bottomDescription">Review the product details and available checkout options on Payhip.</p>
+    <a class="button" href="https://payhip.com/b/YfC6p" data-i18n="bottomButton">ROSA Renovation Estimator Pro · $19.90 USD</a>
   </section>
 </main>
 <script>
   (function () {
     const links = document.querySelectorAll('[data-language]');
     const panels = ['english', 'italiano', 'ukrainian'].map(id => document.getElementById(id));
+    const translations = {
+      english: {
+        eyebrow: 'ROSA · Practical renovation planning',
+        heroTitle: 'Estimate renovation costs across multiple rooms — with one clear project overview',
+        heroDescription: 'ROSA Renovation Estimator Pro helps you organize a renovation estimate room by room. Bring material quantities, labour, additional costs, transport, contingency, target gross margin and manually entered tax together in one clear overview.',
+        buyButton: 'Get ROSA Estimator Pro · $19.90 USD',
+        demoButton: 'Try the online calculator',
+        bottomTitle: 'Ready to plan your renovation estimate?',
+        bottomDescription: 'Review the product details and available checkout options on Payhip.',
+        bottomButton: 'ROSA Renovation Estimator Pro · $19.90 USD',
+        disclaimer: 'ROSA Renovation Estimator Pro provides preliminary estimates based on user-entered measurements, rates and assumptions. Always verify quantities, supplier prices, applicable taxes, permits, insurance and local requirements before making decisions or agreeing to work.'
+      },
+      italiano: {
+        eyebrow: 'ROSA · Pianificazione pratica dei lavori',
+        heroTitle: 'Stima i costi di ristrutturazione di più ambienti con un unico quadro chiaro',
+        heroDescription: 'ROSA Renovation Estimator Pro ti aiuta a organizzare una stima dei lavori stanza per stanza. Riunisci quantità di materiali, manodopera, costi aggiuntivi, trasporto, imprevisti, margine lordo obiettivo e imposte inserite manualmente in un unico prospetto.',
+        buyButton: 'Acquista ROSA Estimator Pro · $19.90 USD',
+        demoButton: 'Prova il calcolatore online',
+        bottomTitle: 'Pronto a pianificare la tua stima dei lavori?',
+        bottomDescription: 'Consulta i dettagli del prodotto e le opzioni di acquisto disponibili su Payhip.',
+        bottomButton: 'ROSA Renovation Estimator Pro · $19.90 USD',
+        disclaimer: 'ROSA Renovation Estimator Pro fornisce stime preliminari basate su misure, tariffe e ipotesi inserite dall’utente. Verifica sempre le quantità, i prezzi dei fornitori, le imposte applicabili, i permessi, le coperture assicurative e i requisiti locali prima di prendere decisioni o concordare i lavori.'
+      },
+      ukrainian: {
+        eyebrow: 'ROSA · Практичне планування ремонту',
+        heroTitle: 'Оцініть вартість ремонту кількох приміщень в одному зрозумілому кошторисі',
+        heroDescription: 'ROSA Renovation Estimator Pro допомагає складати попередній кошторис окремо для кожного приміщення. Зведіть в одному огляді кількість матеріалів, оплату праці, додаткові витрати, транспортування, резерв на непередбачені витрати, цільову валову маржу та податок, ставку якого ви вводите самостійно.',
+        buyButton: 'Придбати ROSA Estimator Pro · $19.90 USD',
+        demoButton: 'Спробувати онлайн-калькулятор',
+        bottomTitle: 'Готові спланувати кошторис ремонту?',
+        bottomDescription: 'Перегляньте опис продукту та доступні способи оплати на Payhip.',
+        bottomButton: 'ROSA Renovation Estimator Pro · $19.90 USD',
+        disclaimer: 'ROSA Renovation Estimator Pro надає попередні розрахунки на основі введених користувачем вимірів, тарифів і припущень. Перед ухваленням рішень або погодженням робіт обов’язково перевірте обсяги, ціни постачальників, застосовні податки, дозволи, страхування та місцеві вимоги.'
+      }
+    };
     function showLanguage(language, updateHash) {
       panels.forEach(panel => { panel.hidden = panel.id !== language; });
       links.forEach(link => {
         if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
         else link.removeAttribute('aria-current');
+      });
+      document.documentElement.lang = language === 'italiano' ? 'it' : language === 'ukrainian' ? 'uk' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) element.textContent = translations[language][key];
       });
       if (updateHash && history.replaceState) history.replaceState(null, '', '#' + language);
     }
@@ -224,7 +264,7 @@
   })();
 </script>
 <footer class="wrap">
-  <p>ROSA Renovation Estimator Pro provides preliminary estimates based on user-entered measurements, rates and assumptions. Always verify quantities, supplier prices, applicable taxes, permits, insurance and local requirements before making decisions or agreeing to work.</p>
+  <p data-i18n="disclaimer">ROSA Renovation Estimator Pro provides preliminary estimates based on user-entered measurements, rates and assumptions. Always verify quantities, supplier prices, applicable taxes, permits, insurance and local requirements before making decisions or agreeing to work.</p>
 </footer>
 </body>
 </html>
