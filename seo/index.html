@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Renovation Cost Calculator for Multiple Rooms | ROSA Estimator Pro</title>
-  <meta name="description" content="Plan renovation costs across multiple rooms with ROSA Renovation Estimator Pro. Estimate materials, labour, transport, contingency, margin and tax.">
+  <meta name="description" content="Create clearer renovation estimates for multiple rooms. Calculate materials, labour, transport, contingency, gross margin and manually entered tax with ROSA Estimator Pro.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://nmartinievich-eng.github.io/renovation-estimator/seo/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ROSA Renovation Estimator Pro">
-  <meta property="og:description" content="A practical multi-area renovation cost calculator for materials, labour, contingency, margin and tax.">
+  <meta property="og:description" content="A practical multi-room renovation estimator for materials, labour, additional costs, contingency, margin and manually entered tax.">
   <meta property="og:url" content="https://nmartinievich-eng.github.io/renovation-estimator/seo/">
   <meta name="theme-color" content="#142d4e">
   <script type="application/ld+json">
@@ -19,7 +19,7 @@
     "name": "ROSA Renovation Estimator Pro",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "Any device with a modern web browser",
-    "description": "An offline-first renovation estimating tool for organizing multiple work areas and calculating materials, labour, additional costs, contingency, gross margin and manually entered tax.",
+    "description": "An offline-first renovation estimating tool for organizing multiple rooms or work areas and calculating materials, labour, additional costs, contingency, gross margin and manually entered tax.",
     "offers": {
       "@type": "Offer",
       "price": "19.90",
@@ -49,6 +49,8 @@
     .muted{color:var(--muted)}
     .price{font-size:1.6rem;font-weight:800;color:var(--navy)}
     .button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}
+    .lang-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
+    .lang-nav a{font-weight:700}
     ul{padding-left:22px}
     li{margin:.35rem 0}
     .language{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
@@ -62,84 +64,147 @@
   <div class="wrap">
     <div class="eyebrow">ROSA · Practical renovation planning</div>
     <h1>Estimate renovation costs across multiple rooms — with one clear project overview</h1>
-    <p>ROSA Renovation Estimator Pro helps organize room-by-room renovation estimates, from material quantities and labour to contingency, target gross margin and manually entered tax.</p>
-    <a class="cta" href="https://payhip.com/b/YfC6p">Get ROSA Estimator Pro · $19.90</a>
-    <a class="cta alt" href="https://nmartinievich-eng.github.io/renovation-estimator/">View the online calculator</a>
+    <p>ROSA Renovation Estimator Pro helps you organize a renovation estimate room by room. Bring material quantities, labour, additional costs, transport, contingency, target gross margin and manually entered tax together in one clear overview.</p>
+    <a class="cta" href="https://payhip.com/b/YfC6p">Get ROSA Estimator Pro · $19.90 USD</a>
+    <a class="cta alt" href="https://nmartinievich-eng.github.io/renovation-estimator/">Try the online calculator</a>
   </div>
 </header>
 <main class="wrap">
-  <section>
-    <h2>A practical renovation estimate, not a guess</h2>
-    <p>Renovation budgets become difficult to track when a project includes several rooms, different material rates and separate labour requirements. ROSA Renovation Estimator Pro is designed to bring those figures into a structured estimate so you can review the main cost components before discussing a project.</p>
+  <nav class="lang-nav" aria-label="Page languages">
+    <a href="#english">English</a><a href="#italiano" lang="it">Italiano</a><a href="#ukrainian" lang="uk">Українська</a>
+  </nav>
+
+  <section id="english" lang="en">
+    <h2>A practical estimate — not a guess</h2>
+    <p>Renovation costs can be difficult to track when a project covers several rooms, each with different material quantities and labour requirements. ROSA Renovation Estimator Pro brings those inputs into a structured preliminary estimate, helping you review the main cost components before discussing or planning the work.</p>
     <div class="grid">
-      <div class="tile"><h3>Multiple work areas</h3><p class="muted">Organize estimates for more than one room or work area within a project.</p></div>
-      <div class="tile"><h3>Materials and labour</h3><p class="muted">Calculate material quantities with an allowance and estimate labour from hours and hourly rates.</p></div>
-      <div class="tile"><h3>Real project costs</h3><p class="muted">Include additional direct costs, transport and a contingency allowance.</p></div>
-      <div class="tile"><h3>Pricing overview</h3><p class="muted">Model a target gross margin and enter the tax rate applicable to your situation.</p></div>
-      <div class="tile"><h3>Useful exports</h3><p class="muted">Export estimate data to CSV and print or save a project estimate as PDF.</p></div>
-      <div class="tile"><h3>Work offline</h3><p class="muted">The standalone estimator is designed for offline-first use and does not send project data to a server.</p></div>
+      <div class="tile"><h3>Multiple rooms and work areas</h3><p class="muted">Keep estimates for several rooms or work areas together in one project.</p></div>
+      <div class="tile"><h3>Materials and labour</h3><p class="muted">Estimate material quantities with an allowance, then calculate labour from hours and an hourly rate.</p></div>
+      <div class="tile"><h3>Additional project costs</h3><p class="muted">Include extra direct costs, transport and a contingency allowance.</p></div>
+      <div class="tile"><h3>Pricing overview</h3><p class="muted">Model a target gross margin and enter the tax rate that applies to your circumstances.</p></div>
+      <div class="tile"><h3>Export and print</h3><p class="muted">Export estimate data as CSV, or print and save the estimate as a PDF.</p></div>
+      <div class="tile"><h3>Offline use</h3><p class="muted">After download, the standalone calculator is designed to run locally in a modern browser without sending project data to a server.</p></div>
     </div>
-  </section>
-  <section>
-    <h2>Who can use it?</h2>
+    <h2 style="margin-top:26px">Who is it for?</h2>
     <ul>
-      <li>Independent renovation professionals preparing preliminary project estimates.</li>
+      <li>Independent renovation professionals preparing preliminary estimates.</li>
       <li>Small contractors comparing material and labour costs across rooms.</li>
-      <li>Property owners who want to organize renovation assumptions before requesting quotes.</li>
-      <li>People who need a simple estimate they can print, save or export for further review.</li>
+      <li>Property owners organizing renovation assumptions before requesting quotations.</li>
+      <li>Anyone who needs an estimate that can be printed, saved or exported for review.</li>
     </ul>
-  </section>
-  <section>
-    <h2>What is included?</h2>
+    <h2 style="margin-top:26px">What is included?</h2>
     <ul>
-      <li>Standalone HTML calculator package.</li>
+      <li>A standalone HTML calculator package.</li>
       <li>English, Italian and Ukrainian interface options.</li>
       <li>EUR, USD and GBP currency-symbol display options.</li>
-      <li>Material allowance, labour, additional costs and transport fields.</li>
+      <li>Fields for material allowance, labour, additional costs and transport.</li>
       <li>Contingency, gross-margin and manually entered tax calculations.</li>
-      <li>CSV export and print / Save PDF workflow.</li>
+      <li>CSV export and print / Save as PDF functionality.</li>
     </ul>
-    <p class="notice"><strong>Currency note:</strong> changing the currency option changes the displayed currency symbol only. It does not convert amounts using exchange rates.</p>
+    <p class="notice"><strong>Currency:</strong> the currency selector changes the displayed symbol only. It does not convert amounts or apply live exchange rates.</p>
+    <h2 style="margin-top:26px">Frequently asked questions</h2>
+    <h3>Can I use it offline?</h3>
+    <p class="muted">Yes. After downloading the product, open the calculator locally in a modern browser. Internet access is still required to visit the store and download the product.</p>
+    <h3>Does it determine the tax rate for my country?</h3>
+    <p class="muted">No. You must enter the applicable rate yourself. The calculator does not determine your legal tax obligations or replace professional tax advice.</p>
+    <h3>Is the estimate a guaranteed final price?</h3>
+    <p class="muted">No. It is a preliminary calculation based on the measurements, rates and assumptions you enter. Check quantities, supplier prices and local requirements before agreeing to work.</p>
+    <h3>Does the currency selector convert exchange rates?</h3>
+    <p class="muted">No. It changes the displayed currency symbol only; it does not convert the amounts.</p>
     <p class="price">$19.90 USD</p>
     <a class="button" href="https://payhip.com/b/YfC6p">View product and checkout</a>
   </section>
-  <section>
-    <h2>Frequently asked questions</h2>
-    <h3>Does it work offline?</h3>
-    <p class="muted">The downloadable estimator is designed to run locally in a modern browser after download. Internet access is needed to visit the store and obtain the product.</p>
-    <h3>Does it calculate tax automatically for my country?</h3>
-    <p class="muted">No. You enter the tax rate yourself. The tool does not determine legal tax obligations or replace professional tax advice.</p>
-    <h3>Does it guarantee the final renovation cost?</h3>
-    <p class="muted">No. It provides a preliminary estimate based on the measurements, rates and assumptions entered by the user. Verify quantities, supplier prices and local requirements before accepting work.</p>
-    <h3>Does the currency selector convert exchange rates?</h3>
-    <p class="muted">No. It changes the currency symbol displayed; it does not perform currency conversion.</p>
-  </section>
-  <section>
-    <h2>ROSA Renovation Estimator Pro — in italiano</h2>
-    <div class="language" lang="it">
-      <p>Organizza preventivi di ristrutturazione per più stanze o aree di lavoro. ROSA Renovation Estimator Pro aiuta a stimare quantità di materiali, manodopera, costi aggiuntivi, trasporto, imprevisti, margine lordo obiettivo e imposte inserite manualmente.</p>
-      <p>Include interfaccia in inglese, italiano e ucraino, esportazione CSV e stampa o salvataggio in PDF. È progettato per l'utilizzo offline dopo il download.</p>
-      <p><strong>Nota:</strong> il selettore di valuta cambia soltanto il simbolo visualizzato e non converte gli importi. Le aliquote fiscali devono essere inserite dall'utente.</p>
-      <a class="button" href="https://payhip.com/b/YfC6p">Acquista · $19.90 USD</a>
+
+  <section id="italiano" lang="it">
+    <h2>Una stima dei costi di ristrutturazione, chiara e organizzata</h2>
+    <p>Quando un progetto comprende più stanze, quantità diverse di materiali e lavorazioni differenti, tenere sotto controllo i costi può diventare complicato. ROSA Renovation Estimator Pro riunisce i dati in un preventivo preliminare strutturato, così puoi esaminare le principali voci di spesa prima di pianificare o discutere i lavori.</p>
+    <div class="grid">
+      <div class="tile"><h3>Più stanze e aree di lavoro</h3><p class="muted">Organizza in un unico progetto le stime relative a diverse stanze o aree di intervento.</p></div>
+      <div class="tile"><h3>Materiali e manodopera</h3><p class="muted">Calcola le quantità di materiali con una maggiorazione e stima la manodopera in base alle ore e alla tariffa oraria.</p></div>
+      <div class="tile"><h3>Costi aggiuntivi</h3><p class="muted">Aggiungi altri costi diretti, trasporto e un fondo per gli imprevisti.</p></div>
+      <div class="tile"><h3>Riepilogo dei prezzi</h3><p class="muted">Simula un margine lordo obiettivo e inserisci l'aliquota fiscale applicabile al tuo caso.</p></div>
+      <div class="tile"><h3>Esportazione e stampa</h3><p class="muted">Esporta i dati in formato CSV oppure stampa il preventivo e salvalo in PDF.</p></div>
+      <div class="tile"><h3>Utilizzo offline</h3><p class="muted">Dopo il download, il calcolatore autonomo è progettato per funzionare localmente nel browser, senza inviare i dati del progetto a un server.</p></div>
     </div>
+    <h2 style="margin-top:26px">A chi è destinato?</h2>
+    <ul>
+      <li>Professionisti indipendenti che preparano stime preliminari per lavori di ristrutturazione.</li>
+      <li>Piccole imprese che confrontano i costi di materiali e manodopera tra più ambienti.</li>
+      <li>Proprietari di immobili che desiderano organizzare una prima stima prima di richiedere preventivi.</li>
+      <li>Chiunque abbia bisogno di un prospetto da stampare, salvare o esportare per una revisione successiva.</li>
+    </ul>
+    <h2 style="margin-top:26px">Che cosa comprende?</h2>
+    <ul>
+      <li>Un pacchetto di calcolo HTML utilizzabile autonomamente.</li>
+      <li>Interfaccia disponibile in inglese, italiano e ucraino.</li>
+      <li>Opzioni di visualizzazione del simbolo di valuta EUR, USD e GBP.</li>
+      <li>Campi per materiali, manodopera, costi aggiuntivi e trasporto.</li>
+      <li>Calcolo degli imprevisti, del margine lordo e delle imposte inserite manualmente.</li>
+      <li>Esportazione CSV e funzione di stampa / salvataggio in PDF.</li>
+    </ul>
+    <p class="notice"><strong>Valuta:</strong> il selettore modifica soltanto il simbolo visualizzato. Non converte gli importi e non applica tassi di cambio aggiornati.</p>
+    <h2 style="margin-top:26px">Domande frequenti</h2>
+    <h3>Posso usarlo offline?</h3>
+    <p class="muted">Sì. Dopo aver scaricato il prodotto, puoi aprire il calcolatore localmente in un browser moderno. Serve una connessione Internet per visitare il negozio e scaricare il prodotto.</p>
+    <h3>Calcola automaticamente le imposte del mio Paese?</h3>
+    <p class="muted">No. L'aliquota applicabile deve essere inserita dall'utente. Il calcolatore non determina gli obblighi fiscali e non sostituisce una consulenza professionale.</p>
+    <h3>Il risultato è un prezzo finale garantito?</h3>
+    <p class="muted">No. È una stima preliminare basata su misure, tariffe e ipotesi inserite dall'utente. Verifica quantità, prezzi dei fornitori e requisiti locali prima di concordare i lavori.</p>
+    <h3>Il selettore di valuta converte gli importi?</h3>
+    <p class="muted">No. Cambia soltanto il simbolo della valuta visualizzato; non effettua conversioni.</p>
+    <p class="price">$19.90 USD</p>
+    <a class="button" href="https://payhip.com/b/YfC6p">Visualizza il prodotto e acquista</a>
   </section>
-  <section>
-    <h2>ROSA Renovation Estimator Pro — українською</h2>
-    <div class="language" lang="uk">
-      <p>Плануйте попередню вартість ремонту кількох кімнат або робочих зон в одному проєкті. Калькулятор допомагає оцінити матеріали, роботу, додаткові витрати, транспортування, резерв на непередбачені витрати, цільову валову маржу та податок, ставку якого вводить користувач.</p>
-      <p>Є англійський, італійський та український інтерфейс, експорт CSV і друк або збереження кошторису в PDF. Після завантаження розрахунок можна виконувати локально у браузері.</p>
-      <p><strong>Важливо:</strong> вибір валюти змінює лише символ валюти, а не конвертує суму. Податкову ставку потрібно вводити самостійно.</p>
-      <a class="button" href="https://payhip.com/b/YfC6p">Переглянути продукт · $19.90 USD</a>
+
+  <section id="ukrainian" lang="uk">
+    <h2>Зрозумілий кошторис ремонту для кількох приміщень</h2>
+    <p>Коли ремонт охоплює кілька кімнат із різними обсягами матеріалів і робіт, стежити за витратами стає складніше. ROSA Renovation Estimator Pro допомагає зібрати вихідні дані в один структурований попередній кошторис, щоб ви могли переглянути основні статті витрат перед плануванням або обговоренням робіт.</p>
+    <div class="grid">
+      <div class="tile"><h3>Кілька приміщень і робочих зон</h3><p class="muted">Об'єднуйте розрахунки для різних кімнат і робочих зон в одному проєкті.</p></div>
+      <div class="tile"><h3>Матеріали та робота</h3><p class="muted">Розраховуйте кількість матеріалів із запасом і оцінюйте трудовитрати за годинами та погодинною ставкою.</p></div>
+      <div class="tile"><h3>Додаткові витрати</h3><p class="muted">Враховуйте інші прямі витрати, транспортування та резерв на непередбачені витрати.</p></div>
+      <div class="tile"><h3>Огляд вартості</h3><p class="muted">Моделюйте цільову валову маржу та вводьте податкову ставку, яка застосовується у вашому випадку.</p></div>
+      <div class="tile"><h3>Експорт і друк</h3><p class="muted">Експортуйте дані у форматі CSV або друкуйте кошторис і зберігайте його у PDF.</p></div>
+      <div class="tile"><h3>Робота без інтернету</h3><p class="muted">Після завантаження автономний калькулятор працює локально в сучасному браузері й не надсилає дані проєкту на сервер.</p></div>
     </div>
+    <h2 style="margin-top:26px">Для кого цей калькулятор?</h2>
+    <ul>
+      <li>Для незалежних майстрів і фахівців, які готують попередні кошториси ремонту.</li>
+      <li>Для невеликих підрядників, які порівнюють витрати на матеріали та роботу в різних приміщеннях.</li>
+      <li>Для власників нерухомості, які хочуть систематизувати попередні розрахунки перед запитом пропозицій.</li>
+      <li>Для тих, кому потрібен кошторис, який можна роздрукувати, зберегти або експортувати для подальшого перегляду.</li>
+    </ul>
+    <h2 style="margin-top:26px">Що входить до продукту?</h2>
+    <ul>
+      <li>Автономний пакет HTML-калькулятора.</li>
+      <li>Інтерфейс англійською, італійською та українською мовами.</li>
+      <li>Вибір символу валюти EUR, USD або GBP.</li>
+      <li>Поля для матеріалів, трудовитрат, додаткових витрат і транспортування.</li>
+      <li>Розрахунок резерву на непередбачені витрати, валової маржі та податку, ставку якого вводить користувач.</li>
+      <li>Експорт у CSV і друк або збереження кошторису у PDF.</li>
+    </ul>
+    <p class="notice"><strong>Валюта:</strong> перемикач змінює лише відображуваний символ валюти. Він не конвертує суми й не використовує актуальні курси обміну.</p>
+    <h2 style="margin-top:26px">Поширені запитання</h2>
+    <h3>Чи можна працювати без інтернету?</h3>
+    <p class="muted">Так. Після завантаження продукту відкрийте калькулятор локально в сучасному браузері. Інтернет потрібен для відвідування магазину та завантаження продукту.</p>
+    <h3>Чи визначає калькулятор податок для моєї країни?</h3>
+    <p class="muted">Ні. Податкову ставку потрібно ввести самостійно. Калькулятор не визначає юридичні податкові зобов'язання й не замінює професійну податкову консультацію.</p>
+    <h3>Чи є результат гарантованою остаточною ціною ремонту?</h3>
+    <p class="muted">Ні. Це попередній розрахунок на основі введених користувачем вимірів, тарифів і припущень. Перед погодженням робіт перевірте обсяги, ціни постачальників і місцеві вимоги.</p>
+    <h3>Чи конвертує перемикач валют суми?</h3>
+    <p class="muted">Ні. Він змінює лише символ валюти на екрані й не виконує конвертацію.</p>
+    <p class="price">$19.90 USD</p>
+    <a class="button" href="https://payhip.com/b/YfC6p">Переглянути продукт і оформити замовлення</a>
   </section>
+
   <section>
-    <h2>Ready to prepare a clearer renovation estimate?</h2>
-    <p>See the product details and available checkout options on Payhip.</p>
-    <a class="button" href="https://payhip.com/b/YfC6p">ROSA Renovation Estimator Pro · $19.90</a>
+    <h2>Ready to plan your renovation estimate?</h2>
+    <p>Review the product details and available checkout options on Payhip.</p>
+    <a class="button" href="https://payhip.com/b/YfC6p">ROSA Renovation Estimator Pro · $19.90 USD</a>
   </section>
 </main>
 <footer class="wrap">
-  <p>ROSA Renovation Estimator Pro. Estimates are preliminary and depend on user-entered measurements, rates and assumptions. Always verify supplier prices, applicable taxes, permits, insurance and local requirements.</p>
+  <p>ROSA Renovation Estimator Pro provides preliminary estimates based on user-entered measurements, rates and assumptions. Always verify quantities, supplier prices, applicable taxes, permits, insurance and local requirements before making decisions or agreeing to work.</p>
 </footer>
 </body>
 </html>
