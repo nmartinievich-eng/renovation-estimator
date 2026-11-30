@@ -50,7 +50,7 @@
     .price{font-size:1.6rem;font-weight:800;color:var(--navy)}
     .button{display:inline-block;background:var(--blue);color:white;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:700}
     .lang-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 18px}
-    .lang-nav a{font-weight:700}
+    .lang-nav a{font-weight:700;padding:8px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;background:#fff}\n    .lang-nav a[aria-current="page"]{background:var(--navy);color:#fff;border-color:var(--navy)}\n    [hidden]{display:none!important}
     ul{padding-left:22px}
     li{margin:.35rem 0}
     .language{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
@@ -71,7 +71,7 @@
 </header>
 <main class="wrap">
   <nav class="lang-nav" aria-label="Page languages">
-    <a href="#english">English</a><a href="#italiano" lang="it">Italiano</a><a href="#ukrainian" lang="uk">Українська</a>
+    <a href="#english" data-language="english" aria-controls="english" aria-current="page">English</a><a href="#italiano" data-language="italiano" aria-controls="italiano" lang="it">Italiano</a><a href="#ukrainian" data-language="ukrainian" aria-controls="ukrainian" lang="uk">Українська</a>
   </nav>
 
   <section id="english" lang="en">
@@ -115,7 +115,7 @@
     <a class="button" href="https://payhip.com/b/YfC6p">View product and checkout</a>
   </section>
 
-  <section id="italiano" lang="it">
+  <section id="italiano" lang="it" hidden>
     <h2>Una stima dei costi di ristrutturazione, chiara e organizzata</h2>
     <p>Quando un progetto comprende più stanze, quantità diverse di materiali e lavorazioni differenti, tenere sotto controllo i costi può diventare complicato. ROSA Renovation Estimator Pro riunisce i dati in un preventivo preliminare strutturato, così puoi esaminare le principali voci di spesa prima di pianificare o discutere i lavori.</p>
     <div class="grid">
@@ -156,7 +156,7 @@
     <a class="button" href="https://payhip.com/b/YfC6p">Visualizza il prodotto e acquista</a>
   </section>
 
-  <section id="ukrainian" lang="uk">
+  <section id="ukrainian" lang="uk" hidden>
     <h2>Зрозумілий кошторис ремонту для кількох приміщень</h2>
     <p>Коли ремонт охоплює кілька кімнат із різними обсягами матеріалів і робіт, стежити за витратами стає складніше. ROSA Renovation Estimator Pro допомагає зібрати вихідні дані в один структурований попередній кошторис, щоб ви могли переглянути основні статті витрат перед плануванням або обговоренням робіт.</p>
     <div class="grid">
@@ -203,6 +203,26 @@
     <a class="button" href="https://payhip.com/b/YfC6p">ROSA Renovation Estimator Pro · $19.90 USD</a>
   </section>
 </main>
+<script>
+  (function () {
+    const links = document.querySelectorAll('[data-language]');
+    const panels = ['english', 'italiano', 'ukrainian'].map(id => document.getElementById(id));
+    function showLanguage(language, updateHash) {
+      panels.forEach(panel => { panel.hidden = panel.id !== language; });
+      links.forEach(link => {
+        if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      if (updateHash && history.replaceState) history.replaceState(null, '', '#' + language);
+    }
+    links.forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      showLanguage(link.dataset.language, true);
+    }));
+    const requested = location.hash.slice(1);
+    showLanguage(['english', 'italiano', 'ukrainian'].includes(requested) ? requested : 'english', false);
+  })();
+</script>
 <footer class="wrap">
   <p>ROSA Renovation Estimator Pro provides preliminary estimates based on user-entered measurements, rates and assumptions. Always verify quantities, supplier prices, applicable taxes, permits, insurance and local requirements before making decisions or agreeing to work.</p>
 </footer>
