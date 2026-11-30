@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nmartinievich-eng.github.io/renovation-estimator/sitemap.xml
