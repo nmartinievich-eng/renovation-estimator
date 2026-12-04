@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROSA Renovation Estimator Pro</title>
+<style>
+:root{font-family:Arial,Helvetica,sans-serif;color:#18283d;background:#f2f5f8}
+*{box-sizing:border-box}body{margin:0;padding:22px}.wrap{max-width:1100px;margin:auto}
+header{background:#172b4d;color:#fff;padding:24px;border-radius:14px;margin-bottom:18px}
+header h1{margin:0 0 8px}header p{margin:0;color:#d9e3ef}
+.panel{background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+input,select{width:100%;padding:10px;border:1px solid #bdc9d6;border-radius:7px;font:inherit;color:#172b4d}
+button{border:0;border-radius:8px;padding:11px 15px;font-weight:700;cursor:pointer}
+.primary{background:#1769aa;color:#fff}.secondary{background:#e5ebf2;color:#172b4d}.danger{background:#fff0f0;color:#9c2525}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.room{border:1px solid #e1e7ee;border-radius:10px;padding:14px;margin:12px 0}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.room-head h3{margin:0;font-size:16px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.metric{background:#f1f5f9;padding:14px;border-radius:9px}.metric span{display:block;color:#526174;font-size:13px;margin-bottom:6px}.metric strong{font-size:21px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #e1e6ed}th{background:#f1f5f9}td:last-child,th:last-child{text-align:right}
+.note{font-size:12px;color:#596777;line-height:1.5}.error{display:none;background:#fff0f0;color:#982323;padding:10px;border-radius:8px}
+@media print{body{padding:0;background:#fff}.no-print,header .note{display:none!important}.panel{break-inside:avoid;border:1px solid #aaa}.wrap{max-width:none}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>ROSA Renovation Estimator Pro</h1><p>Multi-area project estimates · Offline-first · English / Italiano / Українська</p></header>
+<section class="panel no-print">
+<div class="grid">
+<label>Language / Lingua / Мова<select id="lang"><option value="en">English</option><option value="it">Italiano</option><option value="uk">Українська</option></select></label>
+<label>Currency / Valuta / Валюта<select id="currency"><option value="EUR">EUR (€)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option></select></label>
+<label>Project / Progetto / Проєкт<input id="project" maxlength="100" placeholder="Project name"></label>
+<label>Client / Cliente / Клієнт<input id="client" maxlength="100" placeholder="Optional"></label>
+</div>
+<p class="note" id="currencyNote">Currency selection changes the display symbol only. Enter all rates in the selected currency; no exchange-rate conversion is performed.</p>
+</section>
+<section class="panel no-print"><h2 id="areasTitle">Work areas</h2><div id="areas"></div><button class="primary" id="add">+ Add work area</button></section>
+<section class="panel no-print"><h2 id="pricingTitle">Project pricing</h2><div class="grid">
+<label id="transportLabel">Transport and other fixed costs<input id="transport" type="number" min="0" step="0.01" value="40"></label>
+<label id="contLabel">Contingency (%)<input id="contingency" type="number" min="0" max="100" step="0.1" value="5"></label>
+<label id="marginLabel">Target gross margin (%)<input id="margin" type="number" min="0" max="99.9" step="0.1" value="20"></label>
+<label id="vatLabel">VAT / tax (%)<input id="vat" type="number" min="0" max="100" step="0.1" value="22"></label>
+</div><p class="note" id="taxNote">You must select the applicable tax rate and verify your tax obligations independently.</p></section>
+<div class="actions no-print"><button class="primary" id="calc">Recalculate</button><button class="secondary" id="csv">Export CSV</button><button class="secondary" id="print">Print / Save PDF</button><button class="secondary" id="reset">Reset</button></div>
+<div class="error" id="error" role="alert"></div>
+<section class="panel"><h2 id="summaryTitle">Project summary</h2><div class="summary">
+<div class="metric"><span id="areaLabel">Total area</span><strong id="areaOut">—</strong></div>
+<div class="metric"><span id="costLabel">Cost incl. contingency</span><strong id="costOut">—</strong></div>
+<div class="metric"><span id="profitLabel">Estimated gross profit</span><strong id="profitOut">—</strong></div>
+<div class="metric"><span id="totalLabel">Final price incl. tax</span><strong id="totalOut">—</strong></div>
+</div></section>
+<section class="panel" id="quote"><h2 id="quoteTitle">Detailed estimate</h2><p><b id="projectText">Project:</b> <span id="projectOut">—</span></p><p><b id="clientText">Client:</b> <span id="clientOut">—</span></p><p class="note"><span id="dateText">Prepared:</span> <span id="dateOut"></span></p><div style="overflow-x:auto"><table><thead><tr><th id="descHead">Description</th><th id="qtyHead">Quantity</th><th id="amountHead">Amount</th></tr></thead><tbody id="rows"></tbody><tfoot><tr><td colspan="2"><b id="finalText">FINAL PRICE INCLUDING TAX</b></td><td id="finalOutTable">—</td></tr></tfoot></table></div><p class="note" id="disclaimer">Preliminary estimate only. Verify measurements, supplier prices, taxes, permits, insurance and local requirements before accepting a project.</p></section>
+<footer class="note">ROSA Renovation Estimator Pro · Calculations run locally in your browser. No account, analytics, payment processing or data transmission is built into this file.</footer>
+</main>
+<script>
+"use strict";
+const words={
+en:{areas:"Work areas",add:"Add work area",pricing:"Project pricing",transport:"Transport and other fixed costs",cont:"Contingency (%)",margin:"Target gross margin (%)",vat:"VAT / tax (%)",taxNote:"You must select the applicable tax rate and verify your tax obligations independently.",summary:"Project summary",area:"Total area",cost:"Cost incl. contingency",profit:"Estimated gross profit",total:"Final price incl. tax",quote:"Detailed estimate",project:"Project:",client:"Client:",date:"Prepared:",desc:"Description",qty:"Quantity",amount:"Amount",final:"FINAL PRICE INCLUDING TAX",disclaimer:"Preliminary estimate only. Verify measurements, supplier prices, taxes, permits, insurance and local requirements before accepting a project.",room:"Work area",width:"Width (m)",length:"Length (m)",waste:"Material allowance (%)",material:"Material rate / m²",hours:"Labor hours / m²",rate:"Labor rate / hour",other:"Other direct costs",materials:"Materials",labor:"Labor",fixed:"Transport and fixed costs",reserve:"Contingency",costTotal:"Total cost incl. contingency",net:"Selling price before tax",profitRow:"Estimated gross profit",tax:"VAT / tax",invalid:"Enter valid non-negative values. Width and length must be above zero; margin must be below 100%.",remove:"Remove",currencyNote:"Currency selection changes the display symbol only. Enter all rates in the selected currency; no exchange-rate conversion is performed.",csvDone:"CSV export prepared."},
+it:{areas:"Aree di lavoro",add:"Aggiungi area",pricing:"Prezzi del progetto",transport:"Trasporto e altri costi fissi",cont:"Imprevisti (%)",margin:"Margine lordo obiettivo (%)",vat:"IVA / imposta (%)",taxNote:"Seleziona l'aliquota applicabile e verifica autonomamente i tuoi obblighi fiscali.",summary:"Riepilogo progetto",area:"Superficie totale",cost:"Costi inclusi imprevisti",profit:"Utile lordo stimato",total:"Prezzo finale con imposta",quote:"Preventivo dettagliato",project:"Progetto:",client:"Cliente:",date:"Preparato:",desc:"Descrizione",qty:"Quantità",amount:"Importo",final:"PREZZO FINALE CON IMPOSTA",disclaimer:"Preventivo preliminare. Verificare misure, prezzi, imposte, permessi, assicurazione e requisiti locali.",room:"Area di lavoro",width:"Larghezza (m)",length:"Lunghezza (m)",waste:"Maggiorazione materiale (%)",material:"Costo materiale / m²",hours:"Ore lavoro / m²",rate:"Tariffa oraria",other:"Altri costi diretti",materials:"Materiali",labor:"Manodopera",fixed:"Trasporto e costi fissi",reserve:"Imprevisti",costTotal:"Costo totale con imprevisti",net:"Prezzo senza imposta",profitRow:"Utile lordo stimato",tax:"IVA / imposta",invalid:"Inserire valori validi non negativi. Larghezza e lunghezza devono essere positive; il margine deve essere inferiore al 100%.",remove:"Rimuovi",currencyNote:"La valuta cambia solo il simbolo visualizzato. Inserire tutti i valori nella valuta selezionata; non viene effettuata alcuna conversione.",csvDone:"Esportazione CSV preparata."},
+uk:{areas:"Робочі зони",add:"Додати зону",pricing:"Ціноутворення проєкту",transport:"Транспорт та інші фіксовані витрати",cont:"Резерв (%)",margin:"Цільова валова маржа (%)",vat:"ПДВ / податок (%)",taxNote:"Самостійно вибери відповідну ставку та перевір податкові зобов'язання.",summary:"Підсумок проєкту",area:"Загальна площа",cost:"Витрати з резервом",profit:"Розрахунковий валовий прибуток",total:"Кінцева ціна з податком",quote:"Деталізований кошторис",project:"Проєкт:",client:"Клієнт:",date:"Підготовлено:",desc:"Опис",qty:"Кількість",amount:"Сума",final:"КІНЦЕВА ЦІНА З ПОДАТКОМ",disclaimer:"Попередній кошторис. Перевір розміри, ціни, податки, дозволи, страхування та місцеві вимоги.",room:"Робоча зона",width:"Ширина (м)",length:"Довжина (м)",waste:"Запас матеріалу (%)",material:"Вартість матеріалу / м²",hours:"Годин роботи / м²",rate:"Погодинна ставка",other:"Інші прямі витрати",materials:"Матеріали",labor:"Робота",fixed:"Транспорт і фіксовані витрати",reserve:"Резерв",costTotal:"Загальні витрати з резервом",net:"Ціна без податку",profitRow:"Розрахунковий валовий прибуток",tax:"ПДВ / податок",invalid:"Введи коректні невід'ємні значення. Ширина й довжина мають бути більшими за нуль; маржа — меншою за 100%.",remove:"Видалити",currencyNote:"Валюта змінює лише символ відображення. Усі ставки вводь у вибраній валюті; конвертація не виконується.",csvDone:"CSV-файл підготовлено."}
+};
+const defaults={width:4,length:5,waste:10,material:18,hours:.8,rate:25,other:0};
+const $=id=>document.getElementById(id);let count=0,last=null;
+const t=()=>words[$("lang").value]||words.en;
+const fmt=n=>new Intl.NumberFormat($("lang").value==="it"?"it-IT":$("lang").value==="uk"?"uk-UA":"en-GB",{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const cash=n=>new Intl.NumberFormat($("lang").value==="it"?"it-IT":$("lang").value==="uk"?"uk-UA":"en-GB",{style:"currency",currency:$("currency").value}).format(n);
+function addArea(v=defaults){
+ count++;const id=count,el=document.createElement("div");el.className="room";el.dataset.id=id;
+ const fields=[["name",t().room+" "+id,"text",v.name||""],["width",t().width,"number",v.width],["length",t().length,"number",v.length],["waste",t().waste,"number",v.waste],["material",t().material,"number",v.material],["hours",t().hours,"number",v.hours],["rate",t().rate,"number",v.rate],["other",t().other,"number",v.other]];
+ el.innerHTML='<div class="room-head"><h3>'+t().room+' '+id+'</h3><button type="button" class="danger remove">'+t().remove+'</button></div><div class="grid">'+fields.map(([key,label,type,value])=>'<label>'+label+'<input data-key="'+key+'" type="'+type+'" '+(type==="number"?'min="0" step="0.01"':'maxlength="80"')+' value="'+String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'"></label>').join("")+'</div>';
+ el.querySelector(".remove").addEventListener("click",()=>{if(document.querySelectorAll(".room").length>1){el.remove();calculate()}});
+ el.querySelectorAll("input").forEach(i=>i.addEventListener("input",calculate));$("areas").appendChild(el);calculate();
+}
+function collect(){
+ const areas=[...document.querySelectorAll(".room")].map(el=>{const o={};el.querySelectorAll("[data-key]").forEach(i=>o[i.dataset.key]=i.dataset.key==="name"?i.value:Number(i.value));return o});
+ const global={transport:Number($("transport").value),contingency:Number($("contingency").value),margin:Number($("margin").value),vat:Number($("vat").value)};
+ const nums=[...areas.flatMap(a=>["width","length","waste","material","hours","rate","other"].map(k=>a[k])),...Object.values(global)];
+ if(nums.some(n=>!Number.isFinite(n)||n<0)||areas.some(a=>a.width<=0||a.length<=0||a.waste>100)||global.contingency>100||global.margin>=100||global.vat>100)throw Error("invalid");
+ return {areas,global};
+}
+function calculate(){
+ try{
+ const input=collect(),lines=[];let totalArea=0,materials=0,labor=0,other=0;
+ input.areas.forEach((a,i)=>{const area=a.width*a.length,qty=area*(1+a.waste/100),m=qty*a.material,l=area*a.hours*a.rate;totalArea+=area;materials+=m;labor+=l;other+=a.other;lines.push({name:a.name||t().room+" "+(i+1),area,qty,materials:m,labor:l,other:a.other})});
+ const direct=materials+labor+other+input.global.transport,reserve=direct*input.global.contingency/100,cost=direct+reserve,net=cost/(1-input.global.margin/100),profit=net-cost,tax=net*input.global.vat/100,total=net+tax;
+ if([totalArea,materials,labor,other,direct,reserve,cost,net,profit,tax,total].some(n=>!Number.isFinite(n)))throw Error("invalid");
+ last={input,lines,totalArea,materials,labor,other,direct,reserve,cost,net,profit,tax,total};
+ $("error").style.display="none";$("areaOut").textContent=fmt(totalArea)+" m²";$("costOut").textContent=cash(cost);$("profitOut").textContent=cash(profit);$("totalOut").textContent=cash(total);
+ $("projectOut").textContent=$("project").value||"—";$("clientOut").textContent=$("client").value||"—";$("dateOut").textContent=new Date().toLocaleDateString();
+ const rows=[];lines.forEach(x=>{rows.push([x.name,t().qty,fmt(x.area)+" m²"]);rows.push([t().materials+" — "+x.name,fmt(x.qty)+" m²",cash(x.materials)]);rows.push([t().labor+" — "+x.name,"",cash(x.labor)]);if(x.other)rows.push([t().other,"",cash(x.other)])});
+ rows.push([t().fixed,"",cash(input.global.transport)],[t().reserve,"",cash(reserve)],[t().costTotal,"",cash(cost)],[t().net,"",cash(net)],[t().profitRow,"",cash(profit)],[t().tax,"",cash(tax)]);
+ $("rows").innerHTML=rows.map(r=>"<tr>"+r.map((v,i)=>"<td>"+String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+"</td>").join("")+"</tr>").join("");$("finalOutTable").textContent=cash(total);return true;
+ }catch(e){last=null;$("error").textContent=t().invalid;$("error").style.display="block";return false}
+}
+function setLanguage(){
+ const x=t();$("areasTitle").textContent=x.areas;$("add").textContent="+ "+x.add;$("pricingTitle").textContent=x.pricing;
+ $("transportLabel").firstChild.textContent=x.transport;$("contLabel").firstChild.textContent=x.cont;$("marginLabel").firstChild.textContent=x.margin;$("vatLabel").firstChild.textContent=x.vat;
+ $("taxNote").textContent=x.taxNote;$("summaryTitle").textContent=x.summary;$("areaLabel").textContent=x.area;$("costLabel").textContent=x.cost;$("profitLabel").textContent=x.profit;$("totalLabel").textContent=x.total;
+ $("quoteTitle").textContent=x.quote;$("projectText").textContent=x.project;$("clientText").textContent=x.client;$("dateText").textContent=x.date;$("descHead").textContent=x.desc;$("qtyHead").textContent=x.qty;$("amountHead").textContent=x.amount;$("finalText").textContent=x.final;$("disclaimer").textContent=x.disclaimer;$("currencyNote").textContent=x.currencyNote;
+ document.documentElement.lang=$("lang").value;document.querySelectorAll(".room").forEach((el,i)=>{el.querySelector("h3").textContent=x.room+" "+(i+1);el.querySelector(".remove").textContent=x.remove;const labels=[x.room+" "+(i+1),x.width,x.length,x.waste,x.material,x.hours,x.rate,x.other];el.querySelectorAll("label").forEach((l,j)=>{const inp=l.querySelector("input");l.firstChild.textContent=labels[j]})});calculate();
+}
+function exportCsv(){
+ if(!calculate()||!last)return;
+ const sep=$("lang").value==="en"?",":";";const rows=[[t().desc,t().qty,t().amount]];
+ last.lines.forEach(x=>{rows.push([x.name,fmt(x.area)+" m2",cash(x.materials+x.labor+x.other)])});
+ rows.push([t().fixed,"",cash(last.input.global.transport)],[t().reserve,"",cash(last.reserve)],[t().costTotal,"",cash(last.cost)],[t().net,"",cash(last.net)],[t().profitRow,"",cash(last.profit)],[t().tax,"",cash(last.tax)],[t().final,"",cash(last.total)]);
+ const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(sep)).join("\r\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="rosa-renovation-estimate.csv";a.click();URL.revokeObjectURL(url);
+}
+$("add").addEventListener("click",()=>addArea());$("calc").addEventListener("click",calculate);$("csv").addEventListener("click",exportCsv);$("print").addEventListener("click",()=>{if(calculate())window.print()});
+$("reset").addEventListener("click",()=>{count=0;$("areas").innerHTML="";$("project").value="";$("client").value="";$("transport").value=40;$("contingency").value=5;$("margin").value=20;$("vat").value=22;addArea();});
+$("lang").addEventListener("change",setLanguage);$("currency").addEventListener("change",calculate);["transport","contingency","margin","vat","project","client"].forEach(id=>$(id).addEventListener("input",calculate));
+addArea();setLanguage();
+</script></body></html>
